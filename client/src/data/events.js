@@ -258,9 +258,9 @@ export const events = [
     id: 14,
     title: "New Year's Eve 2027",
     description:
-      "Join us for a New Year's Eve service as we worship and step into the new year together!",
+      "As we close out 2026, join us for our New Year’s Eve Service as we come together in worship, prayer, and expectation for what God has in store.",
     detailedDescription:
-      "<h1>New Year's Eve 2027</h1><p>Join us for a New Year's Eve service as we worship and step into the new year together!</p><br/><p>'The old has gone, the new is here!' 2 Corinthians 5:17</p>",
+      "<h1>New Year's Eve 2027</h1><p>As we close out 2026, join us for our New Year’s Eve Service as we come together in worship, prayer, and expectation for what God has in store.</p><br/><p>“The old has gone, the new is here!” — 2 Corinthians 5:17</p><br/><p>Let’s end the year in His presence and step into the new one with our eyes fixed on Him. Don’t come alone—invite your friends and family!</p>",
     date: "December 31, 2026",
     start: "2026-12-31",
     end: "2026-12-31",
