@@ -6,10 +6,8 @@ export const events = [
   {
     id: 1,
     title: "Sunday Worship Service",
-    description:
-      `Join us every Sunday at ${sundayTimes} for our weekly worship service. Experience uplifting music, inspiring sermons, and a welcoming community.`,
-    detailedDescription:
-      `<h1>Sunday Worship Service</h1><p>Join us every Sunday at ${sundayTimes} for our weekly worship service. Experience uplifting music, inspiring sermons, and a welcoming community. Our services are designed to help you grow in your faith and connect with others. We look forward to worshiping with you!</p>`,
+    description: `Join us every Sunday at ${sundayTimes} for our weekly worship service. Experience uplifting music, inspiring sermons, and a welcoming community.`,
+    detailedDescription: `<h1>Sunday Worship Service</h1><p>Join us every Sunday at ${sundayTimes} for our weekly worship service. Experience uplifting music, inspiring sermons, and a welcoming community. Our services are designed to help you grow in your faith and connect with others. We look forward to worshiping with you!</p>`,
     date: "Sunday",
     weekday: 0, // 0 = Sunday
     startTime: SUNDAY_SERVICE_TIMES.join(" & "),
@@ -202,7 +200,7 @@ export const events = [
     description:
       "Get ready for a night of volleyball, fellowship, food, and lots of fun!",
     detailedDescription:
-      '<h1>Volleyball Night</h1><p>Get ready for a night of <strong>volleyball, fellowship, food, and lots of fun!</strong> Whether you\'re playing to win or just coming to cheer everyone on, we\'d love to see you there.</p><br/><p>⚠️ <strong>Registration is required</strong> (no registration = no volleyball), so be sure to sign up if you\'re certain you can make it.</p><br/><p>🏆 <strong>Prize for the winning team!</strong></p><br/><p>We can\'t wait to see you guys!!! 🏐🤍</p>',
+      "<h1>Volleyball Night</h1><p>Get ready for a night of <strong>volleyball, fellowship, food, and lots of fun!</strong> Whether you're playing to win or just coming to cheer everyone on, we'd love to see you there.</p><br/><p>⚠️ <strong>Registration is required</strong> (no registration = no volleyball), so be sure to sign up if you're certain you can make it.</p><br/><p>🏆 <strong>Prize for the winning team!</strong></p><br/><p>We can't wait to see you guys!!! 🏐🤍</p>",
     date: "July 10, 2026",
     start: "2026-07-10",
     end: "2026-07-10",
@@ -256,11 +254,32 @@ export const events = [
     mediaPath: "/events/christmas_eve_2026/flyer.jpg",
     registrationLink: null,
   },
+  {
+    id: 14,
+    title: "New Year's Eve 2027",
+    description:
+      "Join us for a New Year's Eve service as we worship and step into the new year together!",
+    detailedDescription:
+      "<h1>New Year's Eve 2027</h1><p>Join us for a New Year's Eve service as we worship and step into the new year together!</p><br/><p>'The old has gone, the new is here!' 2 Corinthians 5:17</p>",
+    date: "December 31, 2026",
+    start: "2026-12-31",
+    end: "2026-12-31",
+    startTime: "Dec 31 6:00 PM",
+    endTime: "",
+    location: "11110 Garland Rd, Dallas, TX 75218",
+    category: "Celebration",
+    recurring: false,
+    isVideo: false,
+    mediaPath: "/events/new_years_eve_2027/flyer.jpg",
+    registrationLink: null,
+  },
 ];
 
 // Local midnight for a "YYYY-MM-DD" string (new Date(string) would read it as UTC).
 const parseISODate = (value) => {
-  const [year, month, day] = String(value || "").split("-").map(Number);
+  const [year, month, day] = String(value || "")
+    .split("-")
+    .map(Number);
   return year && month && day ? new Date(year, month - 1, day) : null;
 };
 
@@ -272,7 +291,11 @@ const getNextOccurrence = (event, fromDate) => {
 
   const anchor = getStartOfDay(fromDate);
   const dayOffset = (event.weekday - anchor.getDay() + 7) % 7;
-  return new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + dayOffset);
+  return new Date(
+    anchor.getFullYear(),
+    anchor.getMonth(),
+    anchor.getDate() + dayOffset,
+  );
 };
 
 export const isPastEvent = (event, fromDate = new Date()) => {
